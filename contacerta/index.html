@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContaCerta | Gerenciador de Contas</title>
+
+    <meta
+        name="description"
+        content="Organize suas contas mensais, acompanhe vencimentos e controle suas despesas."
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Estrutura principal do sistema -->
+    <div class="app-container">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h1>Conta<span>Certa</span></h1>
+                <p>Controle financeiro pessoal</p>
+            </div>
+
+            <nav class="navigation">
+
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-link active">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contas" class="nav-link">
+                            Minhas contas
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#cadastro" class="nav-link">
+                            Cadastrar conta
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#historico" class="nav-link">
+                            Histórico
+                        </a>
+                    </li>
+                </ul>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ContaCerta © 2026</p>
+                <p>Organize. Planeje. Controle.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+
+            <!-- Cabeçalho -->
+            <header class="header">
+
+                <div class="header-title">
+                    <h2>Visão geral</h2>
+                    <p>Acompanhe suas finanças mensais.</p>
+                </div>
+
+                <div class="header-actions">
+
+                    <label for="mesSelecionado">
+                        Mês:
+                    </label>
+
+                    <input
+                        type="month"
+                        id="mesSelecionado"
+                        name="mesSelecionado"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="dashboard">
+
+                <div class="section-header">
+                    <h2>Resumo financeiro</h2>
+                    <p>Confira a situação das suas contas.</p>
+                </div>
+
+
+                <!-- Cards financeiros -->
+                <div class="summary-cards">
+
+                    <article class="summary-card">
+                        <div class="card-header">
+                            <h3>Total de despesas</h3>
+                        </div>
+
+                        <p class="card-value" id="totalDespesas">
+                            R$ 0,00
+                        </p>
+
+                        <span class="card-description">
+                            Despesas cadastradas no mês
+                        </span>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-header">
+                            <h3>Contas pagas</h3>
+                        </div>
+
+                        <p class="card-value" id="totalPago">
+                            R$ 0,00
+                        </p>
+
+                        <span class="card-description">
+                            Total de pagamentos realizados
+                        </span>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-header">
+                            <h3>Contas pendentes</h3>
+                        </div>
+
+                        <p class="card-value" id="totalPendente">
+                            R$ 0,00
+                        </p>
+
+                        <span class="card-description">
+                            Valores que ainda precisam ser pagos
+                        </span>
+                    </article>
+
+
+                    <article class="summary-card">
+                        <div class="card-header">
+                            <h3>Contas vencidas</h3>
+                        </div>
+
+                        <p class="card-value" id="totalVencido">
+                            0
+                        </p>
+
+                        <span class="card-description">
+                            Contas com vencimento ultrapassado
+                        </span>
+                    </article>
+
+                </div>
+
+
+                <!-- Próximos vencimentos -->
+                <section class="upcoming-bills">
+
+                    <div class="section-header">
+                        <h2>Próximos vencimentos</h2>
+                        <p>Contas que precisam da sua atenção.</p>
+                    </div>
+
+                    <div id="proximosVencimentos">
+
+                        <p class="empty-message">
+                            Nenhuma conta próxima do vencimento.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Cadastro de contas -->
+            <section id="cadastro" class="form-section">
+
+                <div class="section-header">
+                    <h2>Cadastrar nova conta</h2>
+                    <p>Adicione uma despesa ao seu controle financeiro.</p>
+                </div>
+
+
+                <form id="formConta" class="account-form">
+
+                    <div class="form-group">
+
+                        <label for="nomeConta">
+                            Nome da conta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeConta"
+                            name="nomeConta"
+                            placeholder="Ex: Conta de internet"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="valorConta">
+                            Valor
+                        </label>
+
+                        <input
+                            type="number"
+                            id="valorConta"
+                            name="valorConta"
+                            placeholder="Ex: 120.50"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="vencimentoConta">
+                            Data de vencimento
+                        </label>
+
+                        <input
+                            type="date"
+                            id="vencimentoConta"
+                            name="vencimentoConta"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="categoriaConta">
+                            Categoria
+                        </label>
+
+                        <select
+                            id="categoriaConta"
+                            name="categoriaConta"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione uma categoria
+                            </option>
+
+                            <option value="Moradia">
+                                Moradia
+                            </option>
+
+                            <option value="Água">
+                                Água
+                            </option>
+
+                            <option value="Energia">
+                                Energia elétrica
+                            </option>
+
+                            <option value="Internet">
+                                Internet
+                            </option>
+
+                            <option value="Telefone">
+                                Telefone
+                            </option>
+
+                            <option value="Alimentação">
+                                Alimentação
+                            </option>
+
+                            <option value="Transporte">
+                                Transporte
+                            </option>
+
+                            <option value="Educação">
+                                Educação
+                            </option>
+
+                            <option value="Saúde">
+                                Saúde
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="statusConta">
+                            Status do pagamento
+                        </label>
+
+                        <select
+                            id="statusConta"
+                            name="statusConta"
+                            required
+                        >
+
+                            <option value="Pendente">
+                                Pendente
+                            </option>
+
+                            <option value="Pago">
+                                Pago
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="btn-secondary"
+                        >
+                            Limpar
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                        >
+                            Cadastrar conta
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Lista de contas -->
+            <section id="contas" class="accounts-section">
+
+                <div class="section-header">
+
+                    <h2>Minhas contas</h2>
+
+                    <p>
+                        Gerencie todas as suas despesas cadastradas.
+                    </p>
+
+                </div>
+
+
+                <!-- Filtros -->
+                <div class="filters">
+
+                    <div class="form-group">
+
+                        <label for="filtroCategoria">
+                            Categoria
+                        </label>
+
+                        <select id="filtroCategoria">
+
+                            <option value="Todas">
+                                Todas as categorias
+                            </option>
+
+                            <option value="Moradia">
+                                Moradia
+                            </option>
+
+                            <option value="Água">
+                                Água
+                            </option>
+
+                            <option value="Energia">
+                                Energia elétrica
+                            </option>
+
+                            <option value="Internet">
+                                Internet
+                            </option>
+
+                            <option value="Telefone">
+                                Telefone
+                            </option>
+
+                            <option value="Alimentação">
+                                Alimentação
+                            </option>
+
+                            <option value="Transporte">
+                                Transporte
+                            </option>
+
+                            <option value="Educação">
+                                Educação
+                            </option>
+
+                            <option value="Saúde">
+                                Saúde
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="filtroStatus">
+                            Status
+                        </label>
+
+                        <select id="filtroStatus">
+
+                            <option value="Todas">
+                                Todos os status
+                            </option>
+
+                            <option value="Pago">
+                                Pagas
+                            </option>
+
+                            <option value="Pendente">
+                                Pendentes
+                            </option>
+
+                            <option value="Vencido">
+                                Vencidas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pesquisaConta">
+                            Pesquisar
+                        </label>
+
+                        <input
+                            type="search"
+                            id="pesquisaConta"
+                            placeholder="Buscar conta..."
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Tabela de contas -->
+                <div class="table-container">
+
+                    <table class="accounts-table">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Conta</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Vencimento</th>
+                                <th scope="col">Valor</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaContas">
+
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Nenhuma conta cadastrada.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Histórico -->
+            <section id="historico" class="history-section">
+
+                <div class="section-header">
+
+                    <h2>Histórico de pagamentos</h2>
+
+                    <p>
+                        Consulte as contas que já foram pagas.
+                    </p>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Conta</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Vencimento</th>
+                                <th scope="col">Valor pago</th>
+                                <th scope="col">Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaHistorico">
+
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Nenhum pagamento registrado.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Rodapé -->
+            <footer class="footer">
+
+                <p>
+                    ContaCerta © 2026 - Desenvolvido por Pedro Lacerda
+                </p>
+
+                <p>
+                    Projeto Integrador - Programação Web
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
